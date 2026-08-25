@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BizOrder - Business Registration</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+
+    nav {
+      background: white;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .login-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .register-box {
+      background: white;
+      padding: 35px 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .terms {
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+      line-height: 1.5;
+      margin-top: 20px;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        padding: 15px 6%;
+      }
+
+      .container {
+        margin: 25px auto;
+      }
+
+      .register-box {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">BizOrder</a>
+    <a href="login.html" class="login-link">Login</a>
+  </nav>
+
+  <div class="container">
+
+    <div class="register-box">
+
+      <h1>ඔබේ Business එක Register කරන්න</h1>
+
+      <p class="subtitle">
+        ඔබේම Online Shop එකක් මිනිත්තු කිහිපයකින් හදාගන්න.
+      </p>
+
+      <form id="registerForm">
+
+        <label for="name">ඔබගේ නම</label>
+        <input
+          type="text"
+          id="name"
+          placeholder="ඔබගේ සම්පූර්ණ නම"
+          required
+        >
+
+        <label for="business">Business Name</label>
+        <input
+          type="text"
+          id="business"
+          placeholder="ඔබගේ Business එකේ නම"
+          required
+        >
+
+        <label for="email">Gmail Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="example@gmail.com"
+          required
+        >
+
+        <label for="phone">WhatsApp Number</label>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="0771234567"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Password එකක් තෝරන්න"
+          required
+        >
+
+        <button type="submit">
+          Business Account එක හදන්න 🚀
+        </button>
+
+      </form>
+
+      <div class="message" id="message">
+        Registration form එක සාර්ථකව submit වුණා! 🎉
+      </div>
+
+      <p class="terms">
+        Register කිරීමෙන් ඔබ BizOrder සේවා නියමයන්ට එකඟ වන බව පිළිගනී.
+      </p>
+
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      message.style.display = "block";
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
